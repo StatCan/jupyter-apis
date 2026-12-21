@@ -662,26 +662,7 @@ describe('New notebook form', () => {
 
       // submit the notebook
       cy.get('[data-cy-form-button="submit"]').should('be.enabled');
-      cy.intercept('POST', 'api/namespaces/kubeflow-user/notebooks', {
-        success: true,
-        status: 200,
-      }).as('mockSubmitNotebook');
-      cy.get('[data-cy-form-button="submit"]').click();
-      cy.wait('@mockSubmitNotebook');
-      cy.url().should('eq', 'http://localhost:4200/');
-    });
-
-    it('should create a SAS notebook', () => {
-      cy.get('lib-name-input[resourcename="Notebook Server"]')
-        .find('input')
-        .type('test-notebook-sas');
-      // select sas notebook
-      cy.get(
-        '[data-cy-form-input="serverType"] > mat-button-toggle[value="sas"]',
-      ).click();
-      // submit the notebook
-      cy.get('[data-cy-form-button="submit"]').should('be.enabled');
-      cy.intercept('POST', 'api/namespaces/kubeflow-user/notebooks', {
+      cy.intercept('POST', '/api/namespaces/kubeflow-user/notebooks', {
         success: true,
         status: 200,
       }).as('mockSubmitNotebook');

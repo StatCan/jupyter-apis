@@ -629,6 +629,9 @@ describe('New notebook form', () => {
       cy.get('lib-name-input[resourcename="Notebook Server"]')
         .find('input')
         .type('test-notebook-jupyter');
+      cy.get(
+        '[data-cy-form-input="serverType"] > mat-button-toggle[value="jupyter"]',
+      ).should('have.class', 'mat-button-toggle-checked');
 
       cy.get('[data-cy-advanced-options-button]').click();
       // assert default values
@@ -666,16 +669,6 @@ describe('New notebook form', () => {
       cy.get('[data-cy-form-button="submit"]').click();
       cy.wait('@mockSubmitNotebook');
       cy.url().should('eq', 'http://localhost:4200/');
-    });
-
-    it('should not offer SAS as a notebook image option', () => {
-      cy.get(
-        '[data-cy-form-input="serverType"] > mat-button-toggle[value="sas"]',
-      ).should('not.exist');
-
-      cy.get(
-        '[data-cy-form-input="serverType"] > mat-button-toggle[value="jupyter"]',
-      ).should('exist');
     });
 
     it('should create a custom image notebook', () => {

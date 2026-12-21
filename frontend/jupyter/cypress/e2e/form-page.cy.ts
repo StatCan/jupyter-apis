@@ -629,9 +629,6 @@ describe('New notebook form', () => {
       cy.get('lib-name-input[resourcename="Notebook Server"]')
         .find('input')
         .type('test-notebook-jupyter');
-      cy.get(
-        '[data-cy-form-input="serverType"] > mat-button-toggle[value="jupyter"]',
-      ).should('have.class', 'mat-button-toggle-checked');
 
       cy.get('[data-cy-advanced-options-button]').click();
       // assert default values

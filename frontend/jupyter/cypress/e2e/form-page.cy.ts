@@ -662,7 +662,7 @@ describe('New notebook form', () => {
 
       // submit the notebook
       cy.get('[data-cy-form-button="submit"]').should('be.enabled');
-      cy.intercept('POST', 'api/namespaces/kubeflow-user/notebooks', {
+      cy.intercept('POST', '/api/namespaces/kubeflow-user/notebooks', {
         success: true,
         status: 200,
       }).as('mockSubmitNotebook');

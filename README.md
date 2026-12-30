@@ -17,6 +17,7 @@ You will need to fill out your kubeflow cloud account and kubeflow namespace inf
 The `thunder-tests` folder contains configuration for testing requests against the backend. Use the `vscode`
 `THUNDER CLIENT` extension to load the tests.
 
+Dont mind me
 ### Run API Server
 
 The API server will connect to the Kubeflow cluster from your current `kubectl`
